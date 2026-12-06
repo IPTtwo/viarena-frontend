@@ -21,9 +21,9 @@ import {
   CalendarClock,
   CircleDot,
 } from 'lucide-react';
-import { useStore } from '../../state/StoreProvider';
+import { useStore } from '../../context/StoreProvider';
 import logo from '../../assets/logo.svg';
-import { canCreateEvent, canManageEvent } from '../../functions/domain';
+import { canCreateEvent, canManageEvent } from '../../utils/permissions';
 
 const coreLinks = [
   { to: '/arena', label: 'Arena Overview', icon: CircleDot },

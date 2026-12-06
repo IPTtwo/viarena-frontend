@@ -10,8 +10,13 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
-    "format": "prettier --write src tests package.json .prettierrc.json",
-    "format:check": "prettier --check src tests package.json .prettierrc.json"
+    "format": "prettier --write src tests package.json",
+    "format:check": "prettier --check src tests package.json"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "printWidth": 96
   },
   "dependencies": {
     "express": "^4.21.2",
