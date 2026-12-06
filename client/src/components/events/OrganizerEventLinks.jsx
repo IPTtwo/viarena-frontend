@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useStore } from '../../state/StoreProvider';
+import { useStore } from '../../context/StoreProvider';
 export function OrganizerEventLinks({ event }) {
   const {
     canManageEvent,

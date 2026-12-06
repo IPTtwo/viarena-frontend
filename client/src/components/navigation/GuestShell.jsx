@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { useStore } from '../../state/StoreProvider';
+import { useStore } from '../../context/StoreProvider';
 import logo from '../../assets/logo.svg';
 export function GuestShell({ children }) {
   const { user } = useStore();

@@ -6,6 +6,5 @@ export { PageHeader } from './PageHeader';
 export { Empty } from './Empty';
 export { Loading } from './Loading';
 export { Confirm } from './Confirm';
-export { VisibilityStatus } from './VisibilityStatus';
 export { Stats } from './Stats';
 export { StatusBadge } from './StatusBadge';

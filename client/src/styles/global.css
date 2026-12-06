@@ -1,25 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: Poppins, system-ui, sans-serif;
   color: #14233b;
   background: #f8fafd;
   font-synthesis: none;
-  --primary: #00296b;
-  --primary-hover: #001b47;
-  --primary-mid: #164a91;
-  --primary-soft: #dce9fa;
-  --accent: #c96a16;
-  --accent-soft: #fff1e2;
-  --canvas: #f8fafd;
-  --text: #14233b;
-  --muted: #52647b;
-  --border: #dce4ef;
-  --green: #15803d;
-  --amber: #b45309;
-  --red: #b91c1c;
-  --info: #0369a1;
-  --neutral: #64748b;
 }
 
 * {
@@ -2021,31 +2005,6 @@ textarea {
   font-weight: 700;
 }
 
-.workspace-switcher {
-  margin: 10px 12px 0;
-  padding-top: 12px;
-  border-top: 1px solid #eef1f7;
-}
-
-.workspace-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 2px 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-  color: #52647b;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.workspace-link:hover,
-.workspace-link.selected {
-  background: #edf3fc;
-  color: #00296b;
-  text-decoration: none;
-}
-
 .sidebar-footer {
   margin-top: auto;
   background: #fff;
@@ -2066,12 +2025,6 @@ textarea {
 
 .topbar-title strong {
   color: #253c5a;
-}
-
-.header-role {
-  font-size: 12px;
-  font-weight: 700;
-  color: #193c7c;
 }
 
 .content {
@@ -2183,20 +2136,6 @@ textarea {
   border-bottom: 0;
 }
 
-.preview-roster {
-  margin-top: 20px;
-}
-
-.preview-note {
-  margin-top: 16px;
-  padding: 14px;
-  background: #f3f6fb;
-  border: 1px solid #dbe5f3;
-  border-radius: 9px;
-  font-size: 13px;
-  color: #425675;
-}
-
 .tabs[role='tablist'] {
   overflow-x: auto;
 }
@@ -2223,9 +2162,6 @@ textarea {
   }
   .topbar {
     padding: 10px 16px;
-  }
-  .header-role {
-    display: none;
   }
   .featured-event .button {
     width: 100%;

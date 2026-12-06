@@ -1,5 +1,5 @@
 import React from 'react';
-import { useStore } from '../../state/StoreProvider';
+import { useStore } from '../../context/StoreProvider';
 export function Button({ children, variant = 'primary', className = '', ...props }) {
   const store = useStore();
   return (

@@ -142,12 +142,13 @@ The server proxies API bytes/cookies, serves SPA routes and exposes `/healthz`. 
 
 | Location | Responsibility |
 | --- | --- |
-| [src/app/](./src/app/) | Routes and access guards |
-| [src/components/](./src/components/) | Shared UI, events and navigation |
-| [src/features/](./src/features/) | Participant, Organizer, Admin and auth screens |
-| [src/functions/](./src/functions/) | Pure domain, formatting and permission helpers |
+| [src/app/](./src/app/) | App setup and grouped routes |
+| [src/components/](./src/components/) | Shared UI, events, navigation and access guard |
+| [src/pages/](./src/pages/) | Participant, Organizer, Admin and auth route pages |
+| [src/utils/](./src/utils/) | Pure domain, formatting and permission helpers |
+| [src/hooks/](./src/hooks/) | Reusable React hooks |
 | [src/services/](./src/services/) | API requests and workspace normalization |
-| [src/state/StoreProvider.jsx](./src/state/StoreProvider.jsx) | Server-backed state, session restoration and async writes |
+| [src/context/StoreProvider.jsx](./src/context/StoreProvider.jsx) | Server-backed state, session restoration and async writes |
 | [src/data/categories.js](./src/data/categories.js) | Shared event categories |
 | [src/styles/](./src/styles/) | Styles and design tokens |
 
