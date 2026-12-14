@@ -52,12 +52,13 @@ export function AdminEvents() {
                       <select
                         aria-label={`New owner for ${event.title}`}
                         value={selection[event.id] || ''}
-                        onChange={(event) =>
+                        onChange={(change) => {
+                          const ownerId = change.currentTarget.value;
                           setSelection((current) => ({
                             ...current,
-                            [event.id]: event.target.value,
-                          }))
-                        }
+                            [event.id]: ownerId,
+                          }));
+                        }}
                       >
                         <option value="">Select Organizer</option>
                         {owners

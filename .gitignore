@@ -16,3 +16,12 @@ test-results/
 
 # Vercel local project metadata.
 .vercel/
+
+# Local verification files and review artifacts
+/client/tests/
+/client/playwright.config.js
+/deployment-qa/
+/client/deployment-qa/
+REPORT.md
+PREDEPLOYMENT-QA.md
+reassign.patch

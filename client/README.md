@@ -9,10 +9,10 @@ React/Vite application for campus events, registration, teams, tasks, schedules,
 
 ## Run the backend first
 
-In a separate terminal:
+Open a terminal in the ViArena repository root. These commands assume the backend repository is in a sibling folder.
 
 ```powershell
-cd C:\Users\shean\Documents\GitHub\viarena-backend
+cd ../viarena-backend
 npm ci
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
@@ -27,10 +27,10 @@ Keep this terminal running. See the [complete backend guide](https://github.com/
 
 ## Run the frontend
 
-In another terminal:
+Open a second terminal in the ViArena repository root.
 
 ```powershell
-cd C:\Users\shean\Documents\GitHub\ViArena\client
+cd client
 npm ci
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev
@@ -54,7 +54,7 @@ Invoke-RestMethod http://localhost:5173/api/workspace
 
 Health returns `status: ok`; workspace also checks database access. A new database has no events or demo users. Sign up with a school email. New accounts are Participants; an Admin grants Organizer access with an audit reason. Passwords require 8–128 characters, uppercase, lowercase and a digit. To create the first Admin, follow the backend guide; there are no default production credentials.
 
-## Commands and tests
+## Commands
 
 | Command | Purpose |
 | --- | --- |
@@ -62,24 +62,8 @@ Health returns `status: ok`; workspace also checks database access. A new databa
 | `npm run build` | Production static files in `dist` |
 | `npm run preview` | Local preview of the built assets |
 | `npm start` | Ordinary Node hosting: serve build and proxy `/api` |
-| `npm test` | API client, normalization and domain tests |
-| `npm run test:e2e` | Build and run browser integration tests |
-| `npm run format:check` | Check source/test formatting |
-| `npm run format` | Format source/tests |
-
-Install browser support once:
-
-```powershell
-npx playwright install chromium
-npm test
-npm run test:e2e
-```
-
-Install backend dependencies first. Browser tests expect a sibling `viarena-backend`; otherwise set `$env:BACKEND_DIR` to its absolute folder. Tests start disposable MongoDB and servers on `5001`, `5174`, `5175`, without using the backend's `.env` or Atlas. Keep these ports free.
-
-Test signup → login → refresh → profile save → refresh → logout. Browser tests also cover event publishing, registration/cancellation, audited role assignment, connection retry and production proxy cookies.
-
-The production proxy tests exercise the ordinary Node server, not Vercel's hosted routing. Verify the deployed Vercel rewrites with the production checks below after supplying the real backend URL.
+| `npm run format:check` | Check source formatting |
+| `npm run format` | Format source files |
 
 ## Deploy on Vercel
 
@@ -96,9 +80,7 @@ The backend exports Express and reuses database connections within warm function
 
 ### 2. Set the API rewrite destination
 
-In [vercel.json](./vercel.json), replace **both** `https://replace-with-your-backend.vercel.app` occurrences with the actual backend production origin. Keep the `/api` suffix/path. The API rewrites appear before the SPA fallback so API failures remain API responses.
-
-This placeholder must be replaced before deployment. `API_PROXY_TARGET` does not configure Vercel: the local Vite server and the ordinary Node server use it, while Vercel uses the committed rewrite destinations.
+Set `API_PROXY_TARGET` in the Vercel frontend project to the HTTPS backend origin without `/api`. [vercel.ts](./vercel.ts) validates it during configuration and routes API requests before the SPA fallback. Set `CLIENT_ORIGIN` in the backend to the exact frontend origin.
 
 ### 3. Deploy this repository
 
@@ -112,7 +94,7 @@ Commit/push the intended frontend changes. In Vercel choose **Add New → Projec
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
 | Node.js version | Same as backend |
-| Environment variable | `VITE_API_BASE_URL=/api` |
+| Environment variables | `VITE_API_BASE_URL=/api` and `API_PROXY_TARGET=https://YOUR_BACKEND` |
 
 Vercel serves static assets and applies [external rewrites](https://vercel.com/docs/routing/rewrites); it does not run `npm start` or [scripts/serve.mjs](./scripts/serve.mjs). The SPA fallback supports refreshing `/profile` and other application routes, as described in [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite). Environment/build or rewrite changes require redeployment.
 
@@ -156,8 +138,9 @@ The server proxies API bytes/cookies, serves SPA routes and exposes `/healthz`. 
 
 - Connection error/502: start the backend on 5000 and check the proxy target, without an `/api` suffix.
 - Session lost: use a consistent hostname, allow cookies, and use HTTPS in production.
-- API returns HTML on Vercel: check the backend domain placeholder, deployment protection and rewrite order.
+- API returns HTML on Vercel: check the API_PROXY_TARGET, deployment protection and rewrite order.
 - MongoDB authentication failed: check the backend database user's password, URI encoding and database permissions. Keep credentials out of frontend configuration and logs.
 - Empty events: new databases have no seed content; publish an event as Organizer.
 - Port conflict: stop the previous process with Ctrl+C.
-- Production reset email delivery is not implemented. Development links are logged by the backend. Streams store external links; there is no multipart image upload service.
+- If the backend includes Resend recovery, configure `RESEND_API_KEY` and a verified `RESET_FROM` on the backend only. The HTTPS `RESET_BASE_URL` must match the frontend origin in `CLIENT_ORIGIN`.
+- Streams use external links. Images are sent as data URLs.
